@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Next Shield Engineering | Retail Anti-Theft, Security, Access Control &amp; Safehouse Solutions</title>
-<meta name="description" content="Next Shield Engineering supplies, installs and services AM and RF retail anti-theft systems, security systems, access control and safehouse solutions across Bangladesh.">
+<meta name="description" content="Next Shield Engineering supplies, installs and services AM and RF retail anti-theft systems, security systems, access control and safehouse solutions across Bangladesh, and now supplies anti-yellowing white corundum tile grout.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
@@ -358,6 +358,85 @@ footer a:hover{text-decoration:underline}
 .retail-sectors span{color:var(--muted);font-size:.92rem}
 .retail-sectors small{margin-top:auto;padding-top:6px;color:var(--blue);font-weight:600;font-size:.84rem}
 
+/* hero banners: security and tile grout share the hero; both slides sit in one grid cell so switching never moves the page */
+.banner-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:clamp(24px,4vw,36px)}
+.banner-tabs [role="tab"]{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;font:inherit;font-size:.92rem;font-weight:650;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:4px;cursor:pointer}
+.banner-tabs [role="tab"]:hover{border-color:var(--blue);color:var(--head)}
+.banner-tabs [role="tab"][aria-selected="true"]{color:var(--head);border-color:var(--head);background:var(--blue-50)}
+.banner-tabs [role="tab"] b{font-weight:750;color:#0A2463;background:var(--gold);padding:1px 7px;border-radius:3px;font-size:.76rem}
+.banner-tabs [role="tab"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:left}
+.banner-tabs [role="tab"][aria-selected="true"]::after{transform:scaleX(1)}
+.banner-tabs.auto [role="tab"][aria-selected="true"]::after{animation:tabfill 9s linear both}
+.hero:hover .banner-tabs.auto [role="tab"]::after,.hero:focus-within .banner-tabs.auto [role="tab"]::after{animation-play-state:paused}
+@keyframes tabfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.slides{display:grid}
+.slide{grid-area:1/1;min-width:0;transition:opacity .45s ease,visibility 0s}
+.slide:not(.on){opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s ease,visibility 0s .45s}
+
+/* grout banner: before/after tiles and the product, on the same plate and plinth as the security lineup */
+.gplate{display:grid;grid-template-columns:1.7fr 1fr;aspect-ratio:24/9;background:var(--panel);border-radius:4px 4px 0 0;overflow:hidden}
+.compare{position:relative;margin:0;min-height:0}
+.compare svg{width:100%;height:100%}
+.compare .tag{position:absolute;top:14px;padding:6px 11px 7px;border-radius:4px;font-size:.8rem;font-weight:700;line-height:1.2;box-shadow:0 6px 16px rgba(10,36,99,.18)}
+.compare .tag small{display:block;font-weight:500;font-size:.74rem;opacity:.85}
+.compare .before{left:14px;background:#fff;color:#6B5426}
+.compare .after{right:14px;background:var(--blue-900);color:#fff;border-bottom:3px solid var(--gold)}
+.split-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.compare:has(.split-range:focus-visible) .knob{stroke:var(--blue);stroke-opacity:1;stroke-width:3}
+.gprod{display:grid;grid-template-rows:1fr auto;justify-items:center;gap:10px;padding:20px 20px 18px;background:#fff;border-left:1px solid var(--line);min-height:0}
+.gprod img{height:100%;min-height:0;width:auto;max-width:100%;object-fit:contain}
+.gprod p{text-align:center;font-size:.86rem;color:var(--muted);line-height:1.35}
+.gprod p b{display:block;color:var(--head);font-size:.95rem}
+.grout-points .pillar svg{color:var(--blue)}
+
+/* tile grout section */
+.grout{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.grout-intro{display:grid;grid-template-columns:1fr minmax(240px,320px);gap:clamp(32px,6vw,80px);align-items:center}
+.grout-intro h2{max-width:16ch}
+.grout-intro .lede{margin-top:16px}
+.grout-shot{margin:0;background:#fff;border:1px solid var(--line);border-radius:6px;padding:28px 24px 18px;box-shadow:0 18px 40px rgba(10,36,99,.12)}
+.grout-shot img{margin:0 auto;max-height:340px;width:auto}
+.grout-shot figcaption{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:.86rem;color:var(--muted);text-align:center}
+.grout-shot figcaption b{display:block;color:var(--head);font-size:.95rem}
+.grout-block{margin-top:clamp(48px,6vw,72px)}
+.vs{width:100%;border-collapse:separate;border-spacing:0;background:var(--bg);border:1px solid var(--line);border-radius:6px;overflow:hidden;font-size:.96rem}
+.vs th,.vs td{padding:16px 20px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.vs tr:last-child th,.vs tr:last-child td{border-bottom:0}
+.vs thead th{font-size:.84rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--surface)}
+.vs thead th.us{background:var(--blue-900);color:#fff;box-shadow:inset 0 -3px 0 var(--gold)}
+.vs tbody th{color:var(--head);font-weight:700;width:18%}
+.vs td{color:var(--muted)}
+.vs td.us{color:var(--ink);background:var(--blue-50)}
+.vs td span{display:grid;grid-template-columns:20px 1fr;gap:10px}
+.vs td svg{width:18px;height:18px;margin-top:3px}
+.vs td.them svg{color:#B0894A}
+.vs td.us svg{color:var(--blue)}
+.grout-split{display:grid;grid-template-columns:1.1fr 1fr;gap:20px}
+.value h4{max-width:22ch}
+.value p{font-size:.96rem}
+.uses{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:26px 26px 24px;display:flex;flex-direction:column;gap:14px}
+.uses h4{margin:0;color:var(--head);font-weight:800;font-variation-settings:"wdth" 112;font-size:1.5rem;line-height:1.15}
+.uses ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:.96rem}
+.uses li{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start}
+.uses .tick{width:22px;height:22px}
+.uses .note{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+.uses .note b{color:var(--head)}
+.gspecs{display:grid;grid-template-columns:repeat(3,1fr);margin:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.gspecs div{padding:18px 20px 20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg)}
+.gspecs dt{font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:650}
+.gspecs dd{margin:6px 0 0;color:var(--head);font-weight:650;line-height:1.35}
+.gspecs dd small{display:block;margin-top:4px;color:var(--muted);font-weight:400;font-size:.88rem}
+.gsteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);border-top:3px solid var(--blue);counter-reset:g}
+.gsteps li{padding:22px 20px 0 0;counter-increment:g}
+.gsteps li+li{padding-left:20px;border-left:1px solid var(--line)}
+.gsteps li::before{content:counter(g,decimal-leading-zero);display:block;font-weight:850;font-variation-settings:"wdth" 120;font-size:2rem;color:var(--gold-600);line-height:1}
+.gsteps b{display:block;margin:12px 0 6px;color:var(--head);font-size:1.05rem}
+.gsteps span{display:block;color:var(--muted);font-size:.93rem}
+.grout-cta{margin-top:clamp(40px,5vw,56px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;padding:24px 28px;background:var(--bg);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:6px}
+.grout-cta p{font-size:1.05rem;color:var(--head);font-weight:650;max-width:52ch}
+.grout-cta p span{display:block;font-weight:400;color:var(--muted);font-size:.96rem;margin-top:2px}
+.grout-cta .hero-actions{margin-top:0}
+
 /* responsive */
 @media (max-width:1080px){
   .grid{grid-template-columns:repeat(3,1fr)}
@@ -368,6 +447,14 @@ footer a:hover{text-decoration:underline}
   .retail-tech{grid-template-columns:1fr 1fr}
   .retail-tech .offer{grid-column:1/-1}
   .retail-sectors{grid-template-columns:repeat(3,1fr)}
+  .gplate{aspect-ratio:auto;grid-template-columns:1fr}
+  .compare{aspect-ratio:5/3}
+  .gprod{grid-template-rows:none;grid-template-columns:auto 1fr;justify-items:start;align-items:center;gap:18px;border-left:0;border-top:1px solid var(--line)}
+  .gprod img{height:120px}
+  .gprod p{text-align:left}
+  .gsteps{grid-template-columns:repeat(3,1fr);row-gap:26px}
+  .gsteps li:nth-child(4){padding-left:0;border-left:0}
+  .gspecs{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:900px){
   .hero-grid,.showcase,.band-grid,.trust,.quote-box,.foot-top{grid-template-columns:1fr}
@@ -384,6 +471,21 @@ footer a:hover{text-decoration:underline}
   .reel{max-width:300px;width:100%;justify-self:center}
   .retail-grid{grid-template-columns:repeat(2,1fr)}
   .retail-sectors{grid-template-columns:repeat(2,1fr)}
+  .grout-intro,.grout-split{grid-template-columns:1fr}
+  .grout-shot{max-width:320px;width:100%;justify-self:center}
+  .vs tbody th{width:auto}
+}
+@media (max-width:720px){
+  /* comparison table becomes one card per row */
+  .vs,.vs tbody,.vs tr,.vs th,.vs td{display:block}
+  .vs thead{display:none}
+  .vs tbody tr{border-bottom:1px solid var(--line)}
+  .vs tbody tr:last-child{border-bottom:0}
+  .vs tbody th{padding:16px 18px 4px;border:0}
+  .vs td{padding:8px 18px;border:0}
+  .vs td.them{padding-bottom:10px}
+  .vs td.us{padding:12px 18px 14px}
+  .vs td::before{content:attr(data-k);display:block;font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;font-weight:650;color:var(--muted);margin-bottom:4px}
 }
 @media (max-width:560px){
   body{font-size:16px}
@@ -405,6 +507,16 @@ footer a:hover{text-decoration:underline}
   .retail-grid{grid-template-columns:1fr 1fr;gap:10px}
   .retail-tech{grid-template-columns:1fr}
   .retail-sectors{grid-template-columns:1fr}
+  .banner-tabs [role="tab"]{flex:1;justify-content:center;padding:0 10px}
+  .compare .tag{top:10px;font-size:.74rem;padding:5px 8px 6px}
+  .compare .tag small{display:none}
+  .compare .before{left:10px}
+  .compare .after{right:10px}
+  .uses ul{grid-template-columns:1fr}
+  .gspecs{grid-template-columns:1fr}
+  .gsteps{grid-template-columns:1fr}
+  .gsteps li,.gsteps li+li,.gsteps li:nth-child(4){padding:20px 0 0;border-left:0}
+  .gsteps li+li{border-top:1px solid var(--line)}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -459,6 +571,12 @@ footer a:hover{text-decoration:underline}
   <symbol id="g-label" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M8 12h36l12 12v28H8z"/><path d="M44 12v12h12"/><path d="M16 28v16M21 28v16M27 28v16M31 28v16M37 28v16M42 28v16M48 32v12"/></symbol>
   <symbol id="g-deactivator" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="6" y="34" width="52" height="18" rx="5"/><path d="M27 44h10"/><path d="M25 23a10 10 0 0114 0M19 16a18 18 0 0126 0"/><circle cx="32" cy="28" r="1.6"/></symbol>
   <symbol id="g-detacher" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M8 52V40a24 24 0 0148 0v12z"/><circle cx="32" cy="38" r="8"/><path d="M32 22v4M4 56h56"/></symbol>
+  <!-- tile grout -->
+  <symbol id="g-sparkle" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M26 8l5 16 16 5-16 5-5 16-5-16-16-5 16-5z"/><path d="M48 36l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M50 8v8M46 12h8"/></symbol>
+  <symbol id="g-gem" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10h28l12 14-26 32L6 24z"/><path d="M6 24h52"/><path d="M24 10l-6 14 14 32 14-32-6-14"/></symbol>
+  <symbol id="g-joint" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="6" y="6" width="22" height="22" rx="1"/><rect x="36" y="6" width="22" height="22" rx="1"/><rect x="6" y="36" width="22" height="22" rx="1"/><rect x="36" y="36" width="22" height="22" rx="1"/><path d="M32 4v56M4 32h56" stroke-width="3.2" stroke-dasharray="0 6 50"/></symbol>
+  <symbol id="g-leaf" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M12 52C12 26 28 10 56 8c-2 28-18 44-44 44z"/><path d="M12 52l26-26"/><path d="M26 40h10M32 32v-8"/></symbol>
+  <symbol id="g-cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10" stroke-width="1.8"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></symbol>
   <symbol id="g-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
  </defs>
 </svg>
@@ -481,6 +599,7 @@ footer a:hover{text-decoration:underline}
       <li><a href="#retail">Retail security</a></li>
       <li><a href="#products">Products</a></li>
       <li><a href="#safehouse">Safehouse</a></li>
+      <li><a href="#grout">Tile grout</a></li>
       <li><a href="#process">How we work</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -496,6 +615,13 @@ footer a:hover{text-decoration:underline}
 <!-- HERO -->
 <section class="hero">
   <div class="wrap">
+    <!-- Two banners share the hero: security (default) and tile grout. They rotate every 9 s until a visitor picks one (see the script). -->
+    <div class="banner-tabs" role="tablist" aria-label="Banners">
+      <button type="button" role="tab" id="tab-security" aria-controls="slide-security" aria-selected="true">Security systems</button>
+      <button type="button" role="tab" id="tab-grout" aria-controls="slide-grout" aria-selected="false" tabindex="-1"><b>New</b>Tile grout</button>
+    </div>
+    <div class="slides">
+    <div class="slide on" id="slide-security" role="tabpanel" aria-labelledby="tab-security">
     <div class="hero-grid">
       <div>
         <a class="eyebrow" href="#retail"><b>New</b>Retail anti-theft systems, installed&nbsp;free&nbsp;&rarr;</a>
@@ -582,6 +708,90 @@ footer a:hover{text-decoration:underline}
         <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#g-vault"/></svg>
         <div><h3>Safehouse</h3><p>Fire-rated safes, strong room doors and panic rooms built to protect people and valuables.</p><a href="#safehouse">See safehouse solutions</a></div>
       </div>
+    </div>
+    </div>
+
+    <div class="slide" id="slide-grout" role="tabpanel" aria-labelledby="tab-grout">
+    <div class="hero-grid">
+      <div>
+        <a class="eyebrow" href="#grout"><b>New</b>Anti-yellowing tile grout&nbsp;&rarr;</a>
+        <h2 class="display">Tile joints that stay white and stay put.</h2>
+      </div>
+      <div class="hero-side">
+        <p>Ordinary cement grout yellows, stains and crumbles where people walk. Our new white corundum grout is a two-part resin filled with one of the hardest minerals there is, made for shop floors, lobbies, kitchens and bathrooms.</p>
+        <div class="hero-actions">
+          <a class="btn btn-blue" href="#grout">See the tile grout</a>
+          <button class="btn btn-line js-quote" type="button" data-msg="grout">Get a grout quote</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="lineup">
+      <div class="gplate">
+        <!-- Illustration, not a photo: the same floor with old cement grout (left of the split) and white corundum grout (right). Drag the split to compare. -->
+        <figure class="compare">
+          <svg viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="The same tiled floor in two halves: on one side cement grout that has turned yellow, stained and cracked; on the other, clean white corundum grout">
+            <defs>
+              <linearGradient id="gt-face" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DCE1E8"/><stop offset="1" stop-color="#BCC5D2"/></linearGradient>
+              <pattern id="gt-tiles" width="124" height="124" x="-20" y="-30" patternUnits="userSpaceOnUse">
+                <rect x="4" y="4" width="116" height="116" rx="2" fill="url(#gt-face)" stroke="#9EA9BA" stroke-width=".8"/>
+                <path d="M10 44c22-8 36 8 58-2s32 8 48 2M22 104c16-12 32-4 48-14s30-2 44-12" fill="none" stroke="#A7B1C1" stroke-width="1.1" opacity=".7"/>
+                <path d="M6 5h112" stroke="#fff" stroke-width="1.5" opacity=".9"/>
+              </pattern>
+              <filter id="gt-grime" x="0" y="0" width="100%" height="100%">
+                <feTurbulence type="fractalNoise" baseFrequency=".11" numOctaves="3" seed="4"/>
+                <feColorMatrix values="0 0 0 0 .40  0 0 0 0 .31  0 0 0 0 .15  0 0 0 1.5 -.55"/>
+              </filter>
+              <clipPath id="gt-old"><rect id="gtClip" width="300" height="360"/></clipPath>
+            </defs>
+            <rect width="600" height="360" fill="#fff"/>
+            <g clip-path="url(#gt-old)"><rect width="600" height="360" fill="#CBAE74"/><rect width="600" height="360" filter="url(#gt-grime)"/></g>
+            <rect width="600" height="360" fill="url(#gt-tiles)"/>
+            <g clip-path="url(#gt-old)">
+              <rect width="600" height="360" fill="#B8955A" opacity=".08"/>
+              <g fill="none" stroke="#5A4724" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M103 118l2 9-2 8 2 11-1 9M12 219l11-2 9 2 13-1 10 1M150 93l14 2 10-2 12 1M229 250l-2 10 2 9-1 12M250 341l12-1 10 2M351 40l2 10-2 9 1 10M390 219l12-2 9 2 12-1M475 150l2 9-2 10 1 8M520 93l11 2 12-2M560 342l10-2 9 1"/>
+              </g>
+              <g fill="#5A4724"><path d="M225 150h7l-1 6 2 9-8 3zM60 340l9-3 7 3-2 5-12 1zM100 30l7 2-1 9-6-1zM349 280l7 1-1 8 2 6-8-1zM440 216l9-2 6 3-3 5-11 0z"/></g>
+            </g>
+            <g id="gtSplit">
+              <path d="M300 0v360" stroke="#fff" stroke-width="4"/>
+              <circle class="knob" cx="300" cy="180" r="17" fill="#fff" stroke="#0A2463" stroke-opacity=".18" stroke-width="1.5"/>
+              <path d="M293 174l-6 6 6 6M307 174l6 6-6 6" fill="none" stroke="#0A2463" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </svg>
+          <span class="tag before">Ordinary cement grout<small>Yellowed, stained, cracking</small></span>
+          <span class="tag after">White corundum grout<small>Stays white and solid</small></span>
+          <input class="split-range" id="gtRange" type="range" min="4" max="96" value="50" aria-label="Compare old cement grout with white corundum grout">
+        </figure>
+        <div class="gprod">
+          <img src="images/grout/sanlin-white-corundum.webp" width="411" height="554" alt="Sanlin Pure Hydrogen White Corundum grout, a two-part A and B twin cartridge">
+          <p><b>Sanlin Pure Hydrogen</b>White Corundum series &middot; two-part A+B cartridge</p>
+        </div>
+      </div>
+      <div class="plinth"></div>
+      <div class="plinth-shadow"></div>
+    </div>
+
+    <div class="pillars grout-points">
+      <div class="pillar key">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#g-sparkle"/></svg>
+        <div><h3>Stays white</h3><p>Hydrogenated resin resists yellowing, so joints don't darken as the floor ages.</p><a href="#grout">Why it lasts</a></div>
+      </div>
+      <div class="pillar">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#g-gem"/></svg>
+        <div><h3>Hard-wearing</h3><p>White corundum filler cures hard, so foot traffic and mopping don't wear it away.</p></div>
+      </div>
+      <div class="pillar">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#g-joint"/></svg>
+        <div><h3>No shrinking or cracking</h3><p>A high-solids formula fills joints flush and grips the tile edges.</p></div>
+      </div>
+      <div class="pillar">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#g-leaf"/></svg>
+        <div><h3>Safe indoors</h3><p>Rated A+ for indoor air and tested free of formaldehyde and benzene.</p></div>
+      </div>
+    </div>
+    </div>
     </div>
   </div>
 </section>
@@ -790,6 +1000,98 @@ footer a:hover{text-decoration:underline}
   </div>
 </section>
 
+<!-- TILE GROUT (separate product line, not security) -->
+<section class="sec grout" id="grout">
+  <div class="wrap">
+    <div class="grout-intro">
+      <div>
+        <span class="eyebrow"><b>New</b>Tile grout</span>
+        <h2>Grout that outlasts the foot traffic.</h2>
+        <p class="lede">Ordinary cement grout soaks up dirt and water. Within a few years it turns yellow, cracks and starts to crumble, so floors look old long before the tiles do. We now supply Sanlin Pure Hydrogen White Corundum grout: a two-part hydrogenated resin filled with white corundum, the mineral used in sandpaper and grinding wheels, so joints stay clean, white and solid.</p>
+        <ul class="ticks">
+          <li><span class="tick"><svg aria-hidden="true"><use href="#g-check"/></svg></span><span>Resists yellowing, so whites stay white</span></li>
+          <li><span class="tick"><svg aria-hidden="true"><use href="#g-check"/></svg></span><span>Cures hard and scratch-resistant for busy floors</span></li>
+          <li><span class="tick"><svg aria-hidden="true"><use href="#g-check"/></svg></span><span>Barely shrinks, so joints stay full and level</span></li>
+          <li><span class="tick"><svg aria-hidden="true"><use href="#g-check"/></svg></span><span>A+ indoor-air rating, safe for kitchens and bathrooms</span></li>
+        </ul>
+      </div>
+      <figure class="grout-shot">
+        <img src="images/grout/sanlin-white-corundum.webp" width="411" height="554" alt="Sanlin Pure Hydrogen White Corundum grout, a two-part A and B twin cartridge" loading="lazy">
+        <figcaption><b>Sanlin Pure Hydrogen</b>White Corundum series</figcaption>
+      </figure>
+    </div>
+
+    <div class="grout-block">
+      <div class="rail-head"><h3>Ordinary grout or white corundum grout?</h3></div>
+      <table class="vs">
+        <thead><tr><th scope="col"><span class="sr">Compared on</span></th><th scope="col">Ordinary cement grout</th><th scope="col" class="us">White corundum grout</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Colour over time</th><td class="them" data-k="Ordinary cement grout"><span><svg aria-hidden="true"><use href="#g-cross"/></svg>Absorbs dirt and moisture, then yellows and greys</span></td><td class="us" data-k="White corundum grout"><span><svg aria-hidden="true"><use href="#g-check"/></svg>Resists yellowing and keeps its colour</span></td></tr>
+          <tr><th scope="row">Busy areas</th><td class="them" data-k="Ordinary cement grout"><span><svg aria-hidden="true"><use href="#g-cross"/></svg>Powders, cracks and crumbles under traffic and mopping</span></td><td class="us" data-k="White corundum grout"><span><svg aria-hidden="true"><use href="#g-check"/></svg>Hard corundum filler resists wear and scratches</span></td></tr>
+          <tr><th scope="row">Joint finish</th><td class="them" data-k="Ordinary cement grout"><span><svg aria-hidden="true"><use href="#g-cross"/></svg>Shrinks as it dries, leaving dips and hairline gaps</span></td><td class="us" data-k="White corundum grout"><span><svg aria-hidden="true"><use href="#g-check"/></svg>High-solids formula, so joints stay full and level</span></td></tr>
+          <tr><th scope="row">Grip</th><td class="them" data-k="Ordinary cement grout"><span><svg aria-hidden="true"><use href="#g-cross"/></svg>Loosens and falls out of the joint over time</span></td><td class="us" data-k="White corundum grout"><span><svg aria-hidden="true"><use href="#g-check"/></svg>Bonds strongly to tile edges and stays in place</span></td></tr>
+          <tr><th scope="row">Indoor air</th><td class="them" data-k="Ordinary cement grout"><span><svg aria-hidden="true"><use href="#g-cross"/></svg>Rarely tested or rated</span></td><td class="us" data-k="White corundum grout"><span><svg aria-hidden="true"><use href="#g-check"/></svg>French A+ rating; lab-tested free of formaldehyde, benzene and heavy metals</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grout-block grout-split">
+      <article class="offer value">
+        <span class="ribbon">Worth it over time</span>
+        <h4>It costs more per tube. It costs less per floor.</h4>
+        <p>A tube of resin grout costs more than a bag of cement grout. But in a shop, lobby or kitchen, ordinary grout often has to be scraped out and redone within a few years: you pay for the labour twice, close the area, and live with dirty joints in between. White corundum grout is meant to be done once.</p>
+        <ul>
+          <li><span class="tick"><svg aria-hidden="true"><use href="#g-check"/></svg></span><span>Fewer regrouting jobs over the life of the floor</span></li>
+          <li><span class="tick"><svg aria-hidden="true"><use href="#g-check"/></svg></span><span>Less scrubbing to keep joints looking clean</span></li>
+          <li><span class="tick"><svg aria-hidden="true"><use href="#g-check"/></svg></span><span>Floors that still look new years later</span></li>
+        </ul>
+      </article>
+      <div class="uses">
+        <h4>Made for floors that work hard</h4>
+        <ul>
+          <li><span class="tick"><svg aria-hidden="true"><use href="#g-check"/></svg></span><span>Shops and showrooms</span></li>
+          <li><span class="tick"><svg aria-hidden="true"><use href="#g-check"/></svg></span><span>Office lobbies and corridors</span></li>
+          <li><span class="tick"><svg aria-hidden="true"><use href="#g-check"/></svg></span><span>Restaurants and hotels</span></li>
+          <li><span class="tick"><svg aria-hidden="true"><use href="#g-check"/></svg></span><span>Kitchens and bathrooms</span></li>
+          <li><span class="tick"><svg aria-hidden="true"><use href="#g-check"/></svg></span><span>Hospitals and clinics</span></li>
+          <li><span class="tick"><svg aria-hidden="true"><use href="#g-check"/></svg></span><span>Homes with busy family floors</span></li>
+        </ul>
+        <p class="note"><b>Balcony or outdoor area in strong sun?</b> Ask us first. Those spots need a UV-rated grout, and we'll recommend the right one.</p>
+      </div>
+    </div>
+
+    <div class="grout-block">
+      <div class="rail-head"><h3>Product details</h3></div>
+      <dl class="gspecs">
+        <div><dt>Product</dt><dd>Sanlin Pure Hydrogen, White Corundum series<small>Made by Guangzhou Sanlin Building Materials</small></dd></div>
+        <div><dt>Type</dt><dd>Two-part (A+B) hydrogenated resin grout<small>Filled with white corundum for hardness</small></dd></div>
+        <div><dt>Pack</dt><dd>Twin cartridge<small>400 g grout or 460 g colour sand</small></dd></div>
+        <div><dt>Finishes</dt><dd>Fine matte sand or soft sheen</dd></div>
+        <div><dt>Curing</dt><dd>Clean off after 24 hours<small>Fully cured in 72 hours</small></dd></div>
+        <div><dt>Certification</dt><dd>French A+ indoor-air rating<small>SGS and CNAS-accredited lab tested</small></dd></div>
+      </dl>
+    </div>
+
+    <div class="grout-block">
+      <div class="rail-head"><h3>How it goes on</h3></div>
+      <ol class="gsteps">
+        <li><b>Clean and dry</b><span>Rake out the joints, remove all dust and water, and tape the tile edges.</span></li>
+        <li><b>Dispense</b><span>Fit the mixing nozzle and discard the first 30 cm so both parts are fully mixed.</span></li>
+        <li><b>Shape</b><span>Smooth the joint with a tool, then pull the tape before the grout sets.</span></li>
+        <li><b>Press</b><span>About 10 minutes later, press the joint to finish it. Do it within 20 minutes.</span></li>
+        <li><b>Cure</b><span>Clean off any residue after 24 hours. It is fully cured after 72 hours.</span></li>
+      </ol>
+    </div>
+
+    <div class="grout-cta">
+      <p>Grouting a new floor or redoing an old one?<span>Tell us the area and tile size and we'll quote the grout you need.</span></p>
+      <div class="hero-actions">
+        <button class="btn btn-blue js-quote" type="button" data-msg="grout">Get a grout quote</button>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- PROCESS -->
 <section class="sec" id="process">
   <div class="wrap">
@@ -868,7 +1170,7 @@ footer a:hover{text-decoration:underline}
         <p>Next Shield Engineering is a security and safeguard logistics company supplying retail anti-theft systems, security, access control and safehouse solutions across Bangladesh.</p>
       </div>
       <div class="foot-cols">
-        <div><h4>Products</h4><ul><li><a href="#retail">Retail anti-theft</a></li><li><a href="#products" data-jump="cctv">CCTV cameras</a></li><li><a href="#products" data-jump="entrance">Entrance security</a></li><li><a href="#products" data-jump="access">Access control</a></li><li><a href="#products" data-jump="safehouse">Safehouse</a></li><li><a href="#categories">All categories</a></li></ul></div>
+        <div><h4>Products</h4><ul><li><a href="#retail">Retail anti-theft</a></li><li><a href="#products" data-jump="cctv">CCTV cameras</a></li><li><a href="#products" data-jump="entrance">Entrance security</a></li><li><a href="#products" data-jump="access">Access control</a></li><li><a href="#products" data-jump="safehouse">Safehouse</a></li><li><a href="#grout">Tile grout</a></li><li><a href="#categories">All categories</a></li></ul></div>
         <!-- TODO: placeholder links below (href="#") — point to real pages once they exist -->
         <div><h4>Company</h4><ul><li><a href="#process">How we work</a></li><li><a href="#quote">Site survey</a></li><li><a href="#">Projects</a></li><li><a href="#">Careers</a></li></ul></div>
         <div><h4>Support</h4><ul><li><a href="#">Warranty</a></li><li><a href="#">Maintenance plans</a></li><li><a href="#">Product catalogue (PDF)</a></li><li><a href="#">Privacy policy</a></li></ul></div>
@@ -1077,12 +1379,46 @@ footer a:hover{text-decoration:underline}
     const q = e.target.closest('.js-quote'); if(!q) return;
     msg.value = q.dataset.survey
       ? `Free store survey request\nShop name and type: \nArea: \nNumber of entrances: \nGood time to visit: `
+      : q.dataset.msg === 'grout'
+      ? `Tile grout quote: Sanlin White Corundum grout\nArea to grout (sq ft): \nTile size: \nNew floor or regrouting: \nSite location: `
       : `Quote request: ${q.dataset.product}\nQuantity: \nSite location: `;
     const site = q.dataset.site || (q.closest('[data-cat="retail"]') ? 'Retail store' : '');
     if(site) siteSel.value = site;
     document.getElementById('quote').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto':'smooth'});
     setTimeout(()=>msg.focus({preventScroll:true}), 500);
   });
+
+  // Hero banners (security and tile grout). The active tab's gold bar fills over 9 s (CSS) and its animationend moves to the next banner,
+  // so hovering or focusing the hero pauses the rotation. Picking a tab, or using the grout comparison, stops it for good.
+  const tablist = document.querySelector('.banner-tabs');
+  const tabs = [...tablist.querySelectorAll('[role="tab"]')];
+  const showBanner = (t, focus) => {
+    tabs.forEach(x => {
+      const on = x === t;
+      x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).classList.toggle('on', on);
+    });
+    if(focus) t.focus();
+  };
+  const stopRotation = () => tablist.classList.remove('auto');
+  tablist.addEventListener('click', e => { const t = e.target.closest('[role="tab"]'); if(t){ stopRotation(); showBanner(t); } });
+  tablist.addEventListener('keydown', e => {
+    const i = tabs.indexOf(document.activeElement); if(i < 0) return;
+    const n = {ArrowRight:i+1, ArrowLeft:i-1, Home:0, End:tabs.length-1}[e.key];
+    if(n === undefined) return;
+    e.preventDefault(); stopRotation(); showBanner(tabs[(n + tabs.length) % tabs.length], true);
+  });
+  tablist.addEventListener('animationend', e => {
+    if(tablist.classList.contains('auto') && tabs.includes(e.target)) showBanner(tabs[(tabs.indexOf(e.target) + 1) % tabs.length]);
+  });
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches) tablist.classList.add('auto');
+
+  // Grout before/after: the invisible range input moves the split (viewBox is 600 wide, so 1% = 6 units)
+  const gtRange = document.getElementById('gtRange');
+  const gtClip = document.getElementById('gtClip'), gtSplit = document.getElementById('gtSplit');
+  const setSplit = () => { const x = gtRange.value * 6; gtClip.setAttribute('width', x); gtSplit.setAttribute('transform', `translate(${x - 300} 0)`); };
+  gtRange.addEventListener('input', () => { stopRotation(); setSplit(); });
+  setSplit();
 
   // Form (front-end only; connect to email/CRM before launch)
   const form = document.getElementById('quoteForm');
