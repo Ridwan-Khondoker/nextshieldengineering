@@ -439,14 +439,13 @@ html[data-view="tiles"] [data-only="security"],html:not([data-view="tiles"]) [da
 .grout-shot figcaption{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:.86rem;color:var(--muted);text-align:center}
 .grout-shot figcaption b{display:block;color:var(--head);font-size:.95rem}
 .grout-block{margin-top:clamp(48px,6vw,72px)}
-.grout-shot .pair{display:flex;justify-content:center;align-items:flex-end;gap:18px}
-.grout-shot .pair img{margin:0;max-height:300px;width:auto}
-.grout-shot .pair img:first-child{max-height:300px}
-.grout-shot .pair img:last-child{max-height:250px}
+.grout-shot .pair{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:22px;height:250px}
+.grout-shot .pair img{margin:0;height:100%;width:auto;max-width:none;position:relative;z-index:1}
+.grout-shot .pair::after{content:"";position:absolute;left:12%;right:12%;bottom:-8px;height:18px;border-radius:50%;background:radial-gradient(closest-side,rgba(10,36,99,.22),rgba(10,36,99,0))}
 .gprods{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.gpcard{display:grid;grid-template-columns:110px 1fr;gap:22px;align-items:start;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:24px 24px 18px;border-top:5px solid var(--blue)}
+.gpcard{display:grid;grid-template-columns:96px 1fr;gap:22px;align-items:start;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:24px 24px 18px;border-top:5px solid var(--blue)}
 .gpcard.corundum{border-top-color:#E07A2C}
-.gpcard img{width:100%;height:auto;max-height:240px;object-fit:contain}
+.gpcard img{height:220px;width:auto;max-width:100%;justify-self:center;object-fit:contain}
 .gpcard .best{display:inline-block;font-size:.8rem;font-weight:700;color:var(--blue);background:var(--blue-50);border:1px solid var(--blue-100);padding:3px 8px;border-radius:3px}
 .gpcard.corundum .best{color:#A8521A;background:#FDF3EA;border-color:#F5DCC6}
 .gpcard h4{margin:10px 0 12px;font-size:1.2rem;font-weight:800;font-variation-settings:"wdth" 108;color:var(--head);line-height:1.2}
@@ -579,7 +578,8 @@ html[data-view="tiles"] [data-only="security"],html:not([data-view="tiles"]) [da
   .compare .before{left:10px}
   .compare .after{right:10px}
   .uses ul{grid-template-columns:1fr}
-  .gpcard{grid-template-columns:72px 1fr;gap:14px;padding:18px 16px 12px}
+  .gpcard{grid-template-columns:64px 1fr;gap:14px;padding:18px 16px 12px}
+  .gpcard img{height:150px}
   .gpcard .gspecs{grid-template-columns:1fr}
   .gspecs{grid-template-columns:1fr}
   .gsteps{grid-template-columns:1fr}
@@ -1108,7 +1108,7 @@ html[data-view="tiles"] [data-only="security"],html:not([data-view="tiles"]) [da
       <figure class="grout-shot">
         <div class="pair">
           <img src="images/grout/sanlin-sun-resistant.webp" width="127" height="301" alt="Sanlin Sun-Resistant grout, blue and white cartridge" loading="lazy">
-          <img src="images/grout/sanlin-white-corundum.webp" width="411" height="554" alt="Sanlin White Corundum grout, orange and white cartridge" loading="lazy">
+          <img src="images/grout/sanlin-white-corundum-cut.webp" width="213" height="503" alt="Sanlin White Corundum grout, orange and white cartridge" loading="lazy">
         </div>
         <figcaption><b>The Sanlin range</b>Sun-Resistant and White Corundum</figcaption>
       </figure>
@@ -1171,7 +1171,7 @@ html[data-view="tiles"] [data-only="security"],html:not([data-view="tiles"]) [da
           </div>
         </article>
         <article class="gpcard corundum">
-          <img src="images/grout/sanlin-white-corundum.webp" width="411" height="554" alt="Sanlin Pure Hydrogen White Corundum grout cartridge" loading="lazy">
+          <img src="images/grout/sanlin-white-corundum-cut.webp" width="213" height="503" alt="Sanlin Pure Hydrogen White Corundum grout cartridge" loading="lazy">
           <div>
             <span class="best">Best for busy indoor floors</span>
             <h4>Sanlin Pure Hydrogen White Corundum</h4>
